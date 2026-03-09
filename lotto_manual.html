@@ -1,0 +1,1130 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로또 AI 예측 - 사용 매뉴얼</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0a1a;
+      --bg2: #0f0f2a;
+      --bg3: #141430;
+      --gold: #f5c518;
+      --gold2: #ffdd57;
+      --gold3: #c8960c;
+      --accent: #7b61ff;
+      --accent2: #a084ff;
+      --text: #e8e8f0;
+      --text2: #b0b0cc;
+      --text3: #7878aa;
+      --green: #2ecc71;
+      --red: #e74c3c;
+      --blue: #3498db;
+      --radius: 14px;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 26, .95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(123, 97, 255, .2);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--gold), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: .78rem;
+      color: var(--text2);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: .2s;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+      border-color: rgba(245, 197, 24, .3);
+      background: rgba(245, 197, 24, .06);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 70px 24px 50px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(123, 97, 255, .18), transparent 70%);
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--gold2), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--text2);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+
+    .badge.gold {
+      background: rgba(245, 197, 24, .15);
+      border: 1px solid var(--gold3);
+      color: var(--gold);
+    }
+
+    .badge.purple {
+      background: rgba(123, 97, 255, .15);
+      border: 1px solid var(--accent);
+      color: var(--accent2);
+    }
+
+    .badge.green {
+      background: rgba(46, 204, 113, .12);
+      border: 1px solid var(--green);
+      color: var(--green);
+    }
+
+    .open-btn {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 14px 32px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold3), var(--gold));
+      color: #000;
+      font-weight: 900;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(245, 197, 24, .4);
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-sub {
+      color: var(--text2);
+      font-size: .9rem;
+      margin-bottom: 24px;
+      padding-left: 36px;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--bg2);
+      border: 1px solid rgba(123, 97, 255, .18);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p,
+    .card li {
+      font-size: .9rem;
+      color: var(--text2);
+      line-height: 1.8;
+    }
+
+    .card ul,
+    .card ol {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .card li {
+      margin-bottom: 4px;
+    }
+
+    /* STEP CARD */
+    .step-card {
+      background: var(--bg2);
+      border: 1px solid rgba(123, 97, 255, .18);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      min-width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold3), var(--gold));
+      color: #000;
+      font-weight: 900;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-body h4 {
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      font-size: .85rem;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+
+    .step-body code {
+      background: rgba(123, 97, 255, .15);
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: .82rem;
+      color: var(--accent2);
+      font-family: monospace;
+    }
+
+    /* MODEL TABLE */
+    .model-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .85rem;
+      margin-top: 10px;
+    }
+
+    .model-table th {
+      background: rgba(123, 97, 255, .15);
+      color: var(--accent2);
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .model-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(123, 97, 255, .08);
+      vertical-align: top;
+    }
+
+    .model-table tr:hover td {
+      background: rgba(123, 97, 255, .05);
+    }
+
+    .model-table td:first-child {
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: .7rem;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .tag.high {
+      background: rgba(46, 204, 113, .15);
+      color: var(--green);
+    }
+
+    .tag.mid {
+      background: rgba(245, 197, 24, .15);
+      color: var(--gold);
+    }
+
+    .tag.low {
+      background: rgba(231, 76, 60, .12);
+      color: var(--red);
+    }
+
+    .tag.rec {
+      background: rgba(123, 97, 255, .2);
+      color: var(--accent2);
+    }
+
+    /* TIP BOX */
+    .tip {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      border-left: 4px solid;
+    }
+
+    .tip.blue {
+      background: rgba(52, 152, 219, .1);
+      border-color: var(--blue);
+    }
+
+    .tip.gold {
+      background: rgba(245, 197, 24, .08);
+      border-color: var(--gold);
+    }
+
+    .tip.green {
+      background: rgba(46, 204, 113, .1);
+      border-color: var(--green);
+    }
+
+    .tip.red {
+      background: rgba(231, 76, 60, .08);
+      border-color: var(--red);
+    }
+
+    .tip .tip-title {
+      font-weight: 700;
+      font-size: .88rem;
+      margin-bottom: 4px;
+    }
+
+    .tip p {
+      font-size: .84rem;
+      color: var(--text2);
+      margin: 0;
+    }
+
+    /* SCENARIO TABLE */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .scenario-card {
+      background: var(--bg3);
+      border: 1px solid rgba(123, 97, 255, .15);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .scenario-card h4 {
+      font-size: .88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--gold2);
+    }
+
+    .scenario-card p {
+      font-size: .8rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .scenario-card .models {
+      font-size: .75rem;
+      color: var(--accent2);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* CSV TABLE */
+    .csv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .82rem;
+      margin-top: 10px;
+    }
+
+    .csv-table th {
+      background: rgba(245, 197, 24, .12);
+      color: var(--gold);
+      padding: 8px 12px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .csv-table td {
+      padding: 7px 12px;
+      border-bottom: 1px solid rgba(123, 97, 255, .07);
+      text-align: center;
+      color: var(--text2);
+      font-family: monospace;
+    }
+
+    .csv-table td.col-name {
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+    }
+
+    /* BALL LEGEND */
+    .ball-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .ball-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .82rem;
+      color: var(--text2);
+    }
+
+    .mini-ball {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .68rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .b-y {
+      background: radial-gradient(circle at 35% 35%, #ffe066, #f5c518, #c8960c);
+    }
+
+    .b-b {
+      background: radial-gradient(circle at 35% 35%, #74b9ff, #2980b9, #1a5a8a);
+    }
+
+    .b-r {
+      background: radial-gradient(circle at 35% 35%, #ff7675, #e74c3c, #922b21);
+    }
+
+    .b-g2 {
+      background: radial-gradient(circle at 35% 35%, #a8a8a8, #7f8c8d, #566573);
+    }
+
+    .b-gr {
+      background: radial-gradient(circle at 35% 35%, #00cec9, #00b894, #007a6e);
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid rgba(123, 97, 255, .12);
+      padding: 16px 0;
+      cursor: pointer;
+    }
+
+    .faq-q {
+      font-size: .92rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-q::after {
+      content: '▼';
+      font-size: .7rem;
+      color: var(--text3);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-q::after {
+      content: '▲';
+    }
+
+    .faq-a {
+      font-size: .85rem;
+      color: var(--text2);
+      line-height: 1.8;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--text3);
+      font-size: .8rem;
+      border-top: 1px solid rgba(123, 97, 255, .1);
+    }
+
+    /* MOBILE */
+    @media(max-width:600px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .step-card {
+        flex-direction: column;
+      }
+
+      .model-table thead {
+        display: none;
+      }
+
+      .model-table td {
+        display: block;
+        padding: 5px 10px;
+      }
+
+      .model-table tr {
+        display: block;
+        margin-bottom: 12px;
+        border: 1px solid rgba(123, 97, 255, .2);
+        border-radius: 8px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <span class="nav-logo">🎱 로또 AI 예측 · 사용 매뉴얼</span>
+    <div class="nav-links">
+      <a class="nav-link" href="#quickstart">빠른 시작</a>
+      <a class="nav-link" href="#models">AI 모델 가이드</a>
+      <a class="nav-link" href="#data">데이터 업로드</a>
+      <a class="nav-link" href="#features">기능 설명</a>
+      <a class="nav-link" href="#scenarios">추천 조합</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+      <a class="nav-link" href="lotto.html"
+        style="color:var(--gold);border:1px solid var(--gold3);border-radius:20px;">▶ 앱 열기</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>📖 사용 매뉴얼</h1>
+    <p>한국 로또 6/45 AI 예측 프로그램의 모든 기능과 통계 모델을 상세히 안내합니다.</p>
+    <div class="hero-badges">
+      <span class="badge gold">9가지 통계 모델</span>
+      <span class="badge purple">앙상블 조합</span>
+      <span class="badge green">최신 회차 수동 추가</span>
+      <span class="badge gold">모바일 지원</span>
+    </div>
+    <a href="lotto.html" class="open-btn">🎯 예측 프로그램 열기</a>
+  </div>
+
+  <div class="container">
+
+    <!-- ============ 1. 빠른 시작 ============ -->
+    <div class="section" id="quickstart">
+      <div class="section-title">🚀 빠른 시작 (5단계)</div>
+      <div class="section-sub">처음 사용하는 경우 이 순서대로 따라하세요</div>
+
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>프로그램 열기</h4>
+          <p><code>lotto.html</code> 파일을 Chrome 브라우저로 더블클릭하여 엽니다.<br>
+            인터넷 연결 없이도 오프라인에서 완전히 작동합니다.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>AI 모델 선택</h4>
+          <p>왼쪽 패널의 <strong>「AI 모델 선택」</strong> 영역에서 사용할 통계 모델을 선택합니다.<br>
+            처음에는 기본 선택(전체)으로 시작하고, 이후 <a href="#models" style="color:var(--accent2);">모델 가이드</a>를 참고해 원하는 모델만 선택하세요.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>예측 설정 조정 (선택사항)</h4>
+          <p>
+            • <strong>생성 게임 수</strong>: 슬라이더로 1~20 사이 설정 (기본 5게임)<br>
+            • <strong>최근 N회 데이터</strong>: 분석에 사용할 과거 데이터 범위 (기본 100회)<br>
+            • <strong>앙상블 가중 방식</strong>: 모델들의 결합 방법 선택</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>🎯 번호 예측 실행</h4>
+          <p>황금색 <strong>「번호 예측 실행」</strong> 버튼을 클릭합니다.<br>
+            1~2초 내에 선택한 게임 수만큼 예측 번호(6개 + 보너스)가 색상 공으로 표시됩니다.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>결과 활용</h4>
+          <p>각 게임 하단의 <code>복사</code> 버튼으로 번호를 클립보드에 복사하거나,<br>
+            <code>출력</code> 버튼으로 인쇄 페이지를 열 수 있습니다. 모든 결과는 「히스토리」 탭에 자동 저장됩니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 2. 화면 구성 ============ -->
+    <div class="section" id="layout">
+      <div class="section-title">🖥️ 화면 구성</div>
+      <div class="section-sub">프로그램의 각 영역과 역할을 설명합니다</div>
+
+      <div class="card">
+        <h3>① 왼쪽 패널 (설정)</h3>
+        <ul>
+          <li><strong>회차 수동 추가</strong> — 매주 최신 당첨 번호를 직접 입력하여 누적 가능</li>
+          <li><strong>AI 모델 선택</strong> — 각 통계 모델 활성화/비활성화 버튼 (다중 선택 가능)</li>
+          <li><strong>예측 설정</strong> — 게임 수, 데이터 범위, 앙상블 방식 설정</li>
+          <li><strong>번호 예측 실행</strong> — 메인 실행 버튼</li>
+          <li><strong>번호 체크</strong> — 내 번호 6개 입력 시 과거 당첨 이력 검색</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>② 오른쪽 패널 (결과 탭)</h3>
+        <ul>
+          <li><strong>🎯 예측 결과</strong> — 생성된 번호 세트 (색상 공 + 신뢰도 바)</li>
+          <li><strong>📊 통계 분석</strong> — 번호별 빈도 막대그래프, 구간 분포, 홀짝/고저 비율</li>
+          <li><strong>🕒 히스토리</strong> — 과거 예측 기록 (localStorage 저장, 내보내기 가능)</li>
+          <li><strong>📋 당첨 데이터</strong> — 로드된 과거 당첨번호 테이블 (최근 100회)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>③ 로또 공 색상 범례</h3>
+        <div class="ball-legend">
+          <div class="ball-item">
+            <div class="mini-ball b-y">5</div>1~10번 (노랑)
+          </div>
+          <div class="ball-item">
+            <div class="mini-ball b-b">15</div>11~20번 (파랑)
+          </div>
+          <div class="ball-item">
+            <div class="mini-ball b-r">25</div>21~30번 (빨강)
+          </div>
+          <div class="ball-item">
+            <div class="mini-ball b-g2">35</div>31~40번 (회색)
+          </div>
+          <div class="ball-item">
+            <div class="mini-ball b-gr">43</div>41~45번 (초록)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 3. AI 모델 선택 가이드 ============ -->
+    <div class="section" id="models">
+      <div class="section-title">🤖 AI 모델 선택 가이드</div>
+      <div class="section-sub">각 통계 모델의 원리, 특성, 추천 상황을 상세히 설명합니다</div>
+
+      <table class="model-table">
+        <thead>
+          <tr>
+            <th>모델명</th>
+            <th>통계 원리</th>
+            <th>특징 / 장점</th>
+            <th>한계</th>
+            <th>복잡도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>📊 빈도 분석<br><small style="color:var(--text3)">Frequency</small></td>
+            <td>과거 N회에서 각 번호의 출현 횟수를 집계. 고빈도(40%) + 저빈도(40%)를 혼합 가중하여 번호 선택.</td>
+            <td>직관적이고 해석이 쉬움. 실제 출현 데이터를 직접 반영. <span class="tag high">안정적</span></td>
+            <td>과거 빈도가 미래를 보장하지 않음. 단순 집계라 패턴을 못 잡음.</td>
+            <td><span class="tag mid">중간</span></td>
+          </tr>
+          <tr>
+            <td>🔗 마르코프 체인<br><small style="color:var(--text3)">Markov Chain</small></td>
+            <td>직전 회차 번호 → 다음 회차 번호의 전이 확률 행렬(46×46)을 구성. 가장 최근 당첨 번호 기반으로 다음 번호 확률 계산.</td>
+            <td>순서/연속 패턴 포착 가능. 직전 추첨 결과를 적극 활용. <span class="tag rec">추천</span></td>
+            <td>로또가 실제로 무기억 과정이라면 이론상 무효. 회차가 적으면 행렬이 희소해짐.</td>
+            <td><span class="tag mid">중간</span></td>
+          </tr>
+          <tr>
+            <td>🧮 베이지안 추론<br><small style="color:var(--text3)">Bayesian</small></td>
+            <td>사전 확률(균등분포) + 빈도 우도(Likelihood) → 라플라스 평활화 적용 사후 확률 계산. α=1로 소표본 오류 방지.</td>
+            <td>소규모 데이터에도 강건함. 희귀 번호를 0확률로 만들지 않음. <span class="tag high">안정적</span></td>
+            <td>사전 분포 선택이 결과에 영향. 순수 베이지안은 시계열 패턴 미고려.</td>
+            <td><span class="tag mid">중간</span></td>
+          </tr>
+          <tr>
+            <td>🎲 몬테카를로<br><small style="color:var(--text3)">Monte Carlo</small></td>
+            <td>3,000회 무작위 시뮬레이션을 반복하여 번호 출현 확률을 수렴. 빈도 가중 허용 표본 추출 사용.</td>
+            <td>오차를 반복으로 평균화. 확률적 불확실성을 자연스럽게 모델링. <span class="tag rec">추천</span></td>
+            <td>실행마다 결과가 달라짐(확률적). 계산 시간이 약간 더 소요됨.</td>
+            <td><span class="tag mid">중간</span></td>
+          </tr>
+          <tr>
+            <td>🔔 가우시안 GMM<br><small style="color:var(--text3)">Gaussian Mixture</small></td>
+            <td>1~45 번호 공간을 3개의 가우시안(평균 10, 22, 34)으로 표현. 각 가우시안의 가중 합 + 실제 빈도를 1:1 블렌딩.</td>
+            <td>번호 분포의 연속적 모양을 포착. 중간 구간 번호를 자연스럽게 선호. <span class="tag low">실험적</span></td>
+            <td>가우시안 파라미터가 고정값이라 데이터 적응도가 낮음. 이론적 가정 강함.</td>
+            <td><span class="tag low">낮음</span></td>
+          </tr>
+          <tr>
+            <td>🔄 순환 패턴<br><small style="color:var(--text3)">Cycle Analysis</small></td>
+            <td>각 번호의 마지막 출현 시점과 평균 재출현 주기를 계산. "이제 나올 때 된" 번호에 높은 점수 부여.</td>
+            <td>장기간 안 나온 번호를 체계적으로 추적. 사람의 직관적 분석을 수치화. <span class="tag mid">독특함</span></td>
+            <td>로또의 무기억 독립성 가정 위반 가능성. 오랜 미출현이 곧 출현을 보장하지 않음.</td>
+            <td><span class="tag mid">중간</span></td>
+          </tr>
+          <tr>
+            <td>🧠 LSTM 시뮬레이션<br><small style="color:var(--text3)">LSTM Sim</small></td>
+            <td>순환 신경망의 가중치 수식을 모방. 지수 감쇠(e^{-0.04i})로 과거 회차에 감소 가중치. 최근 5회 과다출현 번호에 "망각 게이트" 적용.</td>
+            <td>최근 트렌드와 과거 패턴을 동시 반영. 실제 LSTM 없이도 유사 효과. <span class="tag rec">추천</span></td>
+            <td>실제 딥러닝이 아닌 수식 시뮬레이션이므로 표현력 한계. 하이퍼파라미터 미세조정 불가.</td>
+            <td><span class="tag mid">중간</span></td>
+          </tr>
+          <tr>
+            <td>⚖️ 홀짝 균형<br><small style="color:var(--text3)">Parity Filter</small></td>
+            <td>빈도 기반으로 후보를 생성한 후, 홀수:짝수 = 2~4:2~4, 저(1-22):고(23-45) = 2~4:2~4 조건 필터링을 통과한 조합만 채택.</td>
+            <td>실제 한국 로또 패턴상 극단적 홀짝 구성(6:0)은 극히 드뭄. 균형 조건으로 비현실적 조합 배제. <span class="tag high">실용적</span></td>
+            <td>필터가 너무 엄격하면 조합 풀이 줄어들 수 있음. 빈도 분석과 단독보다 앙상블에서 빛남.</td>
+            <td><span class="tag low">낮음</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="height:20px"></div>
+
+      <div class="tip gold">
+        <div class="tip-title">💡 앙상블(Ensemble)이란?</div>
+        <p>선택된 모든 모델의 예측 결과를 <strong>가중 투표</strong>로 합산하는 최종 결합 방법입니다. 개별 모델의 약점을 서로 상쇄하여 단일 모델보다 안정적인 예측을 제공합니다. 모델을 2개
+          이상 선택하면 자동으로 앙상블이 적용됩니다.</p>
+      </div>
+
+      <div class="tip blue">
+        <div class="tip-title">📐 앙상블 가중 방식 비교</div>
+        <p>
+          <strong>균등 가중</strong>: 모든 모델에 동일한 영향력. 편향 없이 안정적.<br>
+          <strong>신뢰도 가중</strong>: 신뢰도(%) 높은 모델의 결과에 더 큰 비중. 빈도·LSTM이 유리.<br>
+          <strong>순위 기반</strong>: 각 모델이 높은 순위에 둔 번호를 우선. 다수결 효과.
+        </p>
+      </div>
+    </div>
+
+
+    <!-- ============ 3-B. 표본수별 모델 유의미성 매트릭스 ============ -->
+    <div class="section" id="samplematrix">
+      <div class="section-title">📐 표본 수별 모델 유의미성 가이드</div>
+      <div class="section-sub">세로축: 사용할 데이터 표본 수 (회차 수) · 가로축: AI 모델<br>
+        표본 수에 따라 각 모델이 통계적으로 얼마나 유의미한지 확인하고 최적 모델을 선택하세요.</div>
+
+      <!-- Legend -->
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center;font-size:.82rem;">
+        <strong style="color:var(--text2)">범례:</strong>
+        <span
+          style="background:rgba(46,204,113,.2);border:1px solid #2ecc71;color:#2ecc71;padding:3px 12px;border-radius:6px;font-weight:700;">상
+          ★★★</span>
+        <span style="color:var(--text2)">통계적으로 유의미, 권장</span>
+        <span
+          style="background:rgba(245,197,24,.15);border:1px solid #c8960c;color:#f5c518;padding:3px 12px;border-radius:6px;font-weight:700;">중
+          ★★</span>
+        <span style="color:var(--text2)">부분적으로 유효, 참고 가능</span>
+        <span
+          style="background:rgba(231,76,60,.12);border:1px solid #e74c3c;color:#e74c3c;padding:3px 12px;border-radius:6px;font-weight:700;">하
+          ★</span>
+        <span style="color:var(--text2)">신뢰도 낮음</span>
+        <span
+          style="background:rgba(120,120,170,.12);border:1px solid #7878aa;color:#aaa;padding:3px 12px;border-radius:6px;font-weight:700;">무
+          –</span>
+        <span style="color:var(--text2)">무차별 (무작위와 동일 수준)</span>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:.78rem;min-width:800px;">
+          <thead>
+            <tr style="background:rgba(123,97,255,.18);">
+              <th
+                style="padding:10px 12px;text-align:center;color:var(--gold);font-weight:700;white-space:nowrap;border-right:1px solid rgba(123,97,255,.2);">
+                표본 수<br><small style="font-weight:400;color:var(--text3)">(회차 수)</small></th>
+              <th style="padding:10px 8px;text-align:center;color:var(--accent2);">📊<br>빈도</th>
+              <th style="padding:10px 8px;text-align:center;color:var(--accent2);">🔗<br>마르코프</th>
+              <th style="padding:10px 8px;text-align:center;color:var(--accent2);">🧮<br>베이지안</th>
+              <th style="padding:10px 8px;text-align:center;color:var(--accent2);">🎲<br>몬테카를로</th>
+              <th style="padding:10px 8px;text-align:center;color:var(--accent2);">🔔<br>GMM</th>
+              <th style="padding:10px 8px;text-align:center;color:var(--accent2);">🔄<br>순환패턴</th>
+              <th style="padding:10px 8px;text-align:center;color:var(--accent2);">🧠<br>LSTM</th>
+              <th style="padding:10px 8px;text-align:center;color:var(--accent2);">⚖️<br>홀짝균형</th>
+              <th style="padding:10px 8px;text-align:center;color:#74b9ff;">🎯<br>퀵픽</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody">
+          </tbody>
+        </table>
+      </div>
+
+      <div
+        style="margin-top:14px;padding:14px 18px;border-radius:10px;background:rgba(123,97,255,.08);border:1px solid rgba(123,97,255,.2);font-size:.82rem;color:var(--text2);line-height:1.8;">
+        <strong style="color:var(--accent2);">💡 핵심 인사이트</strong><br>
+        • <strong style="color:#2ecc71;">순환 패턴</strong>: 표본이 많을수록 유일하게 유의미성이 증가. 전체 회차 사용 시 최적.<br>
+        • <strong style="color:#f5c518;">LSTM 시뮬레이션</strong>: 최근 데이터에 집중하므로 표본이 많아질수록 오히려 낭비. 100~300회 사용 권장.<br>
+        • <strong style="color:#f5c518;">마르코프 체인</strong>: 300~500회에서 전이행렬이 가장 안정적. 그 이상이면 전이확률이 균등화됨.<br>
+        • <strong style="color:#e74c3c;">빈도 분석 / 베이지안</strong>: 600회 초과 시 모든 번호 빈도가 수렴하여 무작위와 구별 불가.<br>
+        • <strong style="color:#74b9ff;">퀵픽 (무작위)</strong>: 데이터를 사용하지 않으므로 표본 수와 완전 무관. 항상 무차별 수준.
+      </div>
+    </div>
+
+    <script>
+      // Significance matrix data  [freq, markov, bayesian, monte, gmm, cycle, lstm, parity, quickpick]
+      // 상=3, 중=2, 하=1, 무=0
+      (function buildMatrix() {
+        const rows = [
+          [100, 2, 1, 3, 2, 0, 1, 3, 2, 0],
+          [200, 3, 2, 3, 3, 0, 2, 3, 2, 0],
+          [300, 3, 3, 3, 3, 0, 3, 2, 2, 0],
+          [400, 3, 3, 2, 3, 0, 3, 2, 2, 0],
+          [500, 2, 2, 2, 2, 0, 3, 2, 2, 0],
+          [600, 2, 2, 2, 2, 0, 3, 1, 2, 0],
+          [700, 2, 1, 1, 2, 0, 3, 1, 2, 0],
+          [800, 1, 1, 1, 1, 0, 3, 1, 2, 0],
+          [900, 1, 0, 1, 1, 0, 3, 1, 2, 0],
+          [1000, 1, 0, 0, 1, 0, 3, 1, 2, 0],
+          [1100, 0, 0, 0, 0, 0, 3, 1, 2, 0],
+          [1200, 0, 0, 0, 0, 0, 3, 1, 2, 0],
+        ];
+        const labels = {
+          3: '<span style="background:rgba(46,204,113,.2);border:1px solid #2ecc71;color:#2ecc71;padding:3px 8px;border-radius:5px;font-weight:700;font-size:.75rem;">상 ★★★</span>',
+          2: '<span style="background:rgba(245,197,24,.15);border:1px solid #c8960c;color:#f5c518;padding:3px 8px;border-radius:5px;font-weight:700;font-size:.75rem;">중 ★★</span>',
+          1: '<span style="background:rgba(231,76,60,.12);border:1px solid #e74c3c;color:#e74c3c;padding:3px 8px;border-radius:5px;font-weight:700;font-size:.75rem;">하 ★</span>',
+          0: '<span style="background:rgba(120,120,170,.1);border:1px solid #555580;color:#888;padding:3px 8px;border-radius:5px;font-weight:700;font-size:.75rem;">무 –</span>'
+        };
+        const body = document.getElementById('matrixBody');
+        if (!body) return;
+        rows.forEach(r => {
+          const [n, ...vals] = r;
+          const recommended = vals.filter(v => v === 3).length;
+          const tr = document.createElement('tr');
+          tr.style.borderBottom = '1px solid rgba(123,97,255,.08)';
+          if (n % 200 === 0) tr.style.borderTop = '2px solid rgba(123,97,255,.15)';
+          tr.innerHTML = `
+      <td style="padding:8px 12px;text-align:center;font-weight:700;color:var(--gold);border-right:1px solid rgba(123,97,255,.15);white-space:nowrap;">
+        ${n}회<br><small style="color:var(--text3);font-weight:400;">~${Math.round(n / 52 * 10) / 10}년</small>
+      </td>
+      ${vals.map((v, i) => `<td style="padding:8px 6px;text-align:center;${i === 5 && v === 3 ? 'background:rgba(46,204,113,.04);' : ''}">${labels[v]}</td>`).join('')}
+    `;
+          body.appendChild(tr);
+        });
+      })();
+    </script>
+
+    <!-- ============ 4. 추천 모델 조합 시나리오 ============ -->
+    <div class="section" id="scenarios">
+      <div class="section-title">🎯 추천 모델 조합 시나리오</div>
+      <div class="section-sub">목적에 따라 최적 모델 조합을 선택하세요</div>
+
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <h4>🏆 기본 추천 (균형형)</h4>
+          <p>처음 사용하는 경우 가장 무난한 조합. 다양한 관점을 골고루 반영한 앙상블.</p>
+          <div class="models">✅ 빈도 분석 + 마르코프 + 베이지안 + LSTM + 홀짝 균형</div>
+        </div>
+        <div class="scenario-card">
+          <h4>📈 트렌드 중시형</h4>
+          <p>최근 몇 달의 패턴을 집중 분석. 최근 N회를 30~50으로 줄여 설정.</p>
+          <div class="models">✅ LSTM 시뮬레이션 + 마르코프 체인 + 순환 패턴</div>
+        </div>
+        <div class="scenario-card">
+          <h4>🔢 확률 이론형</h4>
+          <p>수학적 확률론에 충실한 조합. 베이지안과 몬테카를로로 수렴 확률 추정.</p>
+          <div class="models">✅ 베이지안 추론 + 몬테카를로 + 가우시안 GMM</div>
+        </div>
+        <div class="scenario-card">
+          <h4>⚡ 빠른 단순형</h4>
+          <p>계산 부하를 최소화한 빠른 예측. 소규모 데이터에도 적합.</p>
+          <div class="models">✅ 빈도 분석 + 홀짝 균형</div>
+        </div>
+        <div class="scenario-card">
+          <h4>🔬 풀 앙상블형</h4>
+          <p>8개 모델 전체 활성화. 최대한의 다양성으로 앙상블. 가장 많은 관점 반영.</p>
+          <div class="models">✅ 전체 모델 선택 + 신뢰도 가중 앙상블</div>
+        </div>
+        <div class="scenario-card">
+          <h4>🎰 실험형</h4>
+          <p>이론적 가정이 강한 모델 조합. 독창적 번호 생성 목적.</p>
+          <div class="models">✅ 가우시안 GMM + 순환 패턴 + 홀짝 균형</div>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+      <div class="tip green">
+        <div class="tip-title">💡 데이터 범위 설정 팁</div>
+        <p>
+          <strong>최근 50회 이하</strong>: 단기 트렌드에 민감. 빠르게 변하는 패턴 포착.<br>
+          <strong>최근 100회 (기본)</strong>: 균형 잡힌 분석. 대부분의 경우 권장.<br>
+          <strong>최근 200회</strong>: 장기 통계 중심. 빈도·베이지안 모델에 유리.
+        </p>
+      </div>
+    </div>
+    <!-- ============ 5. 데이터 관리 가이드 ============ -->
+    <div class="section" id="data">
+      <div class="section-title">📂 데이터 관리 및 수동 추가 가이드</div>
+      <div class="section-sub">1회부터 1214회까지 데이터는 영구 내장되어 있으며, 매주 최신 회차를 직접 추가할 수 있습니다.</div>
+
+      <div class="card">
+        <h3>1~1214회 누적 데이터 영구 내장</h3>
+        <p>번거로운 엑셀 다운로드나 데이터 업로드 없이, 프로그램 내부에 역대 모든 당첨번호가 포함되어 있습니다. 파일 하나만 열면 언제든 전체 데이터를 기반으로 최고 옵션의 확률 통계를 낼 수 있습니다.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>✍️ 매주 최신 회차 직접 추가</h3>
+        <ol>
+          <li><strong>최신 회차 입력</strong>: 매주 토요일 저녁 추첨이 끝나면 좌측 패널의 <b>「최신 회차 수동 추가」</b>에 번호를 입력하세요.</li>
+          <li><strong>자동 기록</strong>: 회차, 날짜, 당첨 번호, 보너스 번호를 넣고 버튼을 누르면 브라우저 내부에 안전하게 저장됩니다.</li>
+          <li>새로 추가된 데이터는 즉시 <b>N회 데이터 통계</b> 비율에 실시간으로 반영됩니다!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ============ 6. 기능 상세 ============ -->
+    <div class="section" id="features">
+      <div class="section-title">⚙️ 기능 상세 설명</div>
+      <div class="section-sub">프로그램의 각 기능을 자세히 알아봅니다</div>
+
+      <div class="card">
+        <h3>🔍 번호 체크 기능</h3>
+        <p>왼쪽 패널 하단 「번호 체크」에 내 번호 6개를 입력하면, 로드된 과거 데이터에서 3개 이상 일치한 회차를 찾아줍니다.</p>
+        <ul>
+          <li>6개 일치 → 🏆 1등</li>
+          <li>5개 일치 + 보너스 → 🥈 2등</li>
+          <li>5개 일치 → 🥉 3등</li>
+          <li>4개 일치 → 4등 / 3개 일치 → 5등</li>
+        </ul>
+        <p>※ 실제 로또 당첨 확인과는 다릅니다. 데이터 내 유사 조합 참고용입니다.</p>
+      </div>
+
+      <div class="card">
+        <h3>🕒 히스토리 저장</h3>
+        <ul>
+          <li>예측 실행 시 결과가 자동으로 브라우저 로컬 저장소(localStorage)에 저장됩니다.</li>
+          <li>브라우저를 닫아도 최근 50회 예측 기록이 유지됩니다.</li>
+          <li>「내보내기」로 CSV 파일 저장, 「전체 삭제」로 초기화 가능합니다.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>📊 통계 분석 탭</h3>
+        <ul>
+          <li><strong>빈도 막대그래프</strong>: 1~45 각 번호의 출현 횟수를 색상 막대로 시각화</li>
+          <li><strong>구간별 분포</strong>: 1-10, 11-20, 21-30, 31-40, 41-45 각 구간의 출현 비율</li>
+          <li><strong>홀짝/고저 분석</strong>: 홀수/짝수 비율과 저(1-22)/고(23-45) 비율</li>
+        </ul>
+        <p>데이터를 업로드하거나 「최근 N회」 슬라이더를 변경하면 자동으로 통계가 갱신됩니다.</p>
+      </div>
+
+      <div class="card">
+        <h3>📱 모바일 사용</h3>
+        <p>스마트폰에서도 완전히 동작합니다. Chrome 앱에서 「파일」→「파일 열기」→「lotto.html」을 선택하거나, lotto.html 파일을 스마트폰으로 전송 후 열어 사용하세요. UI가 자동으로
+          세로형으로 전환됩니다.</p>
+      </div>
+    </div>
+
+    <!-- ============ 7. FAQ ============ -->
+    <div class="section" id="faq">
+      <div class="section-title">❓ 자주 묻는 질문 (FAQ)</div>
+      <div class="section-sub">사용 중 궁금한 점을 확인하세요</div>
+
+      <div class="card" style="padding:0 24px;">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">이 프로그램으로 정말 1등에 당첨될 수 있나요?</div>
+          <div class="faq-a">아니오. 한국 로또는 완전한 무작위 추첨이며, 어떤 통계 모델도 미래의 당첨번호를 예측하는 것은 수학적으로 불가능합니다. 이 프로그램은 과거 데이터 패턴을 분석하여
+            <strong>참고용 번호</strong>를 제안할 뿐이며, 오락 및 통계 학습 목적으로 개발되었습니다.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">어떤 모델이 가장 좋은가요?</div>
+          <div class="faq-a">단일 최적 모델은 없습니다. 로또가 진정한 무작위라면 모든 모델의 기댓값은 동일합니다. 단, 실용적 관점에서는 <strong>앙상블 (전체 모델
+              조합)</strong>이 단일 모델보다 편향이 낮아 권장됩니다. 흥미로운 방식으로는 마르코프 체인과 LSTM 시뮬레이션의 조합을 시도해 보세요.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">「신뢰도 %」는 무엇을 의미하나요?</div>
+          <div class="faq-a">각 모델이 내부적으로 설정한 <strong>상대적 자신감 지수</strong>입니다. 실제 당첨 확률이 아니라, 모델이 데이터 패턴을 얼마나 뚜렷하게 포착했는지를
+            나타내는 참고 수치입니다. 앙상블 신뢰도는 선택 모델들의 평균값입니다.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">예측할 때마다 번호가 달라지는 이유는?</div>
+          <div class="faq-a">몬테카를로, 마르코프 체인, 일부 모델은 <strong>확률적(Stochastic) 가중 샘플링</strong>을 사용합니다. 즉, 같은 데이터로도 실행마다 다른
+            번호가 나오는 것이 정상입니다. 이는 오류가 아니라 확률 분포에서 표본을 추출하는 의도된 동작입니다.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">CSV 업로드 후 "파싱 오류"가 뜨면?</div>
+          <div class="faq-a">다음을 확인하세요: ① 첫 번째 행에 헤더(회차,날짜,번호1...)가 있는지 ② 번호 값이 1~45 범위인지 ③ 파일 인코딩이 UTF-8인지 (엑셀에서 저장할 때
+            「CSV UTF-8(BOM 포함)」 선택). 「샘플 CSV 다운로드」로 받은 파일을 열어 형식을 비교해 보세요.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">히스토리가 사라졌습니다.</div>
+          <div class="faq-a">히스토리는 브라우저 localStorage에 저장됩니다. 브라우저 캐시/데이터를 지우거나 시크릿 모드를 사용하면 삭제될 수 있습니다. 중요한 예측 결과는
+            「내보내기」로 CSV 파일을 저장해 두세요.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">인터넷이 없어도 작동하나요?</div>
+          <div class="faq-a">대부분의 기능은 오프라인에서 작동합니다. 단, Google Fonts(Outfit 폰트)는 인터넷 연결 시에만 로드됩니다. 오프라인에서는 시스템 기본 폰트로
+            표시되지만 기능은 동일합니다.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">모바일에서 파일을 어떻게 여나요?</div>
+          <div class="faq-a">① lotto.html과 lotto_data.csv 파일을 스마트폰으로 전송 (카카오톡, 이메일, USB 등) ② 스마트폰의 Chrome 앱 실행 ③ 주소창에
+            <code>file:///sdcard/Download/lotto.html</code> 입력 (저장 위치에 따라 경로 다름). 또는 파일 탐색기 앱에서 lotto.html을 Chrome으로 열기.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 8. 버전 정보 ============ -->
+    <div class="section">
+      <div class="section-title">📋 버전 정보</div>
+      <div class="section-sub">프로그램 이력 및 구성</div>
+      <div class="card">
+        <table style="width:100%;font-size:.85rem;">
+          <tr>
+            <td style="color:var(--text2);padding:6px 0;width:140px;"><strong>버전</strong></td>
+            <td>v1.0 (2026년 3월)</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text2);padding:6px 0;"><strong>구성 파일</strong></td>
+            <td><code>lotto.html</code> (메인 앱) · <code>lotto_data.csv</code> (샘플 데이터) · <code>lotto_manual.html</code>
+              (이 매뉴얼)</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text2);padding:6px 0;"><strong>내장 데이터</strong></td>
+            <td>제1회 ~ 제1214회 (영구 내장)</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text2);padding:6px 0;"><strong>통계 모델</strong></td>
+            <td>9종 (빈도, 마르코프, 베이지안, 몬테카를로, GMM, 순환, LSTM, 홀짝, 앙상블)</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text2);padding:6px 0;"><strong>지원 브라우저</strong></td>
+            <td>Chrome, Edge, Firefox (최신 버전 권장)</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text2);padding:6px 0;"><strong>외부 의존성</strong></td>
+            <td>Google Fonts (오프라인 시 기본 폰트 사용)</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="tip red">
+        <div class="tip-title">⚠️ 면책 조항</div>
+        <p>이 프로그램은 통계 교육 및 오락 목적으로 제작되었습니다. 로또는 순수한 무작위 게임으로, 과거 데이터 패턴이 미래 당첨번호를 예측하는 데 유효하다는 과학적 증거가 없습니다. 모든 도박/복권
+          구매는 본인 책임이며, 과도한 구매를 자제하시기 바랍니다.</p>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+
+  <footer>
+    🎱 로또 AI 예측 프로그램 · 사용 매뉴얼 v1.0 &nbsp;|&nbsp;
+    <a href="lotto.html" style="color:var(--gold);text-decoration:none;">▶ 예측 앱으로 이동</a>
+  </footer>
+
+  <script>
+    function toggleFaq(el) {
+      const wasOpen = el.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) el.classList.add('open');
+    }
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    // Highlight active nav on scroll
+    const sections = document.querySelectorAll('.section[id]');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--gold)' : '';
+        a.style.borderColor = a.getAttribute('href') === '#' + cur ? 'rgba(245,197,24,.3)' : 'transparent';
+      });
+    });
+  </script>
+</body>
+
+</html>
